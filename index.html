@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>かんたんじゃんけんゲーム</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+  </head>
+
+  <body>
+    <h1>じゃんけんゲーム</h1>
+    <p>ボタンをおして、コンピューターと勝負しよう！</p>
+
+    <!-- じゃんけんのボタン -->
+    <div class="buttons">
+          <button id="gu">✊ グー</button>
+          <button id="choki">✌️ チョキ</button>
+          <button id="pa">✋ パー</button>
+    </div>
+
+    <h2>結果</h2>
+    <p>あなた：<span id="playerHand">まだえらんでないよ</span></p>
+    <p>コンピューター：<span id="computerHand">？</span></p>
+    <p>しょうぶ：<span id="result">？</span></p>
+
+    <!-- ここから JavaScript -->
+    <script>
+      // 出せる手をまとめておく
+      const hands = ["グー", "チョキ", "パー"];
+
+      // コンピューターの手をランダムに決める
+      function getComputerHand() {
+        const randomIndex = Math.floor(Math.random() * 3); // 0,1,2 のどれか
+        return hands[randomIndex];
+      }
+
+      // 勝ち負けを決める
+      function judge(player, computer) {
+        if (player === computer) {
+          return "あいこ";
+        }
+
+        // 勝ちパターン
+        if (
+          (player === "グー" && computer === "チョキ") ||
+          (player === "チョキ" && computer === "パー") ||
+          (player === "パー" && computer === "グー")
+        ) {
+          return "あなたの勝ち！";
+        } else {
+          return "あなたの負け…";
+        }
+      }
+
+      // じゃんけん1回分の動き
+      function play(playerHand) {
+        const computerHand = getComputerHand();     // コンピューターの手
+        const result = judge(playerHand, computerHand); // 勝ち負け
+
+        // 画面の文字を書きかえる
+        document.getElementById("playerHand").textContent = playerHand;
+        document.getElementById("computerHand").textContent = computerHand;
+        document.getElementById("result").textContent = result;
+      }
+
+      // ボタンがクリックされたときの動き
+      document.getElementById("gu").addEventListener("click", function() {
+        play("グー");
+      });
+
+      document.getElementById("choki").addEventListener("click", function() {
+        play("チョキ");
+      });
+
+      document.getElementById("pa").addEventListener("click", function() {
+        play("パー");
+      });
+    </script>
+
+  </body>
+
+</html>
